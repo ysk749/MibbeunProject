@@ -52,6 +52,11 @@
 		,계정코드2 as code2	 -- 계정코드2
 		,계정코드3 as code3	 -- 계정코드3
 		,년도 as year	 -- 년도
+		,성도코드	 as patNo
+		,이름	 as patName
+		,그룹코드	 as groupCode
+		,그룹지출코드 as groupItemCode
+		,수정일자	 as updateDate	-- 수정일자		
 		,입력일자 as inputDate	 -- 입력일자
 	From 지출
 	where 코드	=	#{code} 
@@ -68,6 +73,11 @@
 		,계정코드2 as code2	 -- 계정코드2
 		,계정코드3 as code3	 -- 계정코드3
 		,년도 as year	 -- 년도
+		,성도코드	 as patNo
+		,이름	 as patName
+		,그룹코드	 as groupCode
+		,그룹지출코드 as groupItemCode
+		,수정일자	 as updateDate	-- 수정일자
 		,입력일자 as inputDate	 -- 입력일자
 	From 지출
 	where 날짜	=	#{date} 
@@ -95,6 +105,45 @@
 		,#{year}	 -- 년도
 		,now()	 -- 입력일자
    )
+</insert>
+
+  <insert id="InsertOutAmtNew" parameterType="com.mibbeun.amt.Vo.OutAmtVo">
+	insert into 지출( 
+		 코드분류	-- 코드분류
+		,날짜	-- 날짜
+		,금액	-- 금액
+		,비고	-- 비고
+		,계정코드1	-- 계정코드1
+		,계정코드2	-- 계정코드2
+		,계정코드3	-- 계정코드3
+		,년도	-- 년도
+		,성도코드
+		,이름
+		,그룹코드
+		,그룹지출코드
+		,입력일자	-- 입력일자
+		,수정일자	-- 수정일자
+	) Values ( 
+		 #{codeGb}	 -- 코드분류
+		,#{date}	 -- 날짜
+		,#{amt}	 -- 금액
+		,#{cnte}	 -- 비고
+		,#{code1}	 -- 계정코드1
+		,#{code2}	 -- 계정코드2
+		,#{code3}	 -- 계정코드3
+		,#{year}	 -- 년도
+		,#{patNo}	 -- 성도코드
+		,#{patName}	 -- 이름
+		,#{groupCode}	 -- 그룹코드
+		,#{groupItemCode}	 -- 그룹지출코드
+		,now()	 -- 입력일자
+		,now()	 -- 수정일자
+   )
+   
+   (코드, 코드분류, 날짜, 금액, 비고, 계정코드1, 계정코드2, 계정코드3, 년도, 입력일자, 성도코드, 이름, 그룹코드, 그룹지출코드, 수정일자)
+VALUES(nextval('seq_out_id'::regclass), '', '', 0, '', 0, 0, 0, '', '', '', '', '-1'::integer, '-1'::integer, '');
+   
+   
 </insert>
 
  <select id="GroupItemToInsertOutAmtJson" parameterType="map" resultType="int">
@@ -141,6 +190,26 @@
 		, 입력일자	 = now()	-- 입력일자
 	where 코드	 = #{code}
 </update>
+
+  <update id="UpdateOutAmtNew" parameterType="com.mibbeun.amt.Vo.OutAmtVo">
+	update 지출 
+	Set 
+		  코드분류	 = #{codeGb}	-- 코드분류
+		, 날짜	 = #{date}	-- 날짜
+		, 금액	 = #{amt}	-- 금액
+		, 비고	 = #{cnte}	-- 비고
+		, 계정코드1	 = #{code1}	-- 계정코드1
+		, 계정코드2	 = #{code2}	-- 계정코드2
+		, 계정코드3	 = #{code3}	-- 계정코드3
+		, 년도	 = #{year}	-- 년도
+		, 성도코드	 = #{patNo}
+		, 이름	 = #{patName}
+		, 그룹코드	 = #{groupCode}
+		, 그룹지출코드 = #{groupItemCode}
+		, 수정일자	 = now()	-- 수정일자
+	where 코드	 = #{code}
+</update>
+
   <update id="DeleteOutAmt" parameterType="com.mibbeun.amt.Vo.OutAmtVo">
 	delete from 지출 
 	where 코드	 = #{code}

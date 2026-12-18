@@ -16,11 +16,15 @@ public interface OutAmtMap {
 		List<OutAmtVo>  SelectOutAmtList(OutAmtVo outAmtVo);
 
 		int InsertOutAmt(OutAmtVo outAmtVo);
+		int InsertOutAmtNew(OutAmtVo outAmtVo);
+		
 		int GroupItemToInsertOutAmtJson(@Param("jsonData") String jsonData);
 		
 		int InsertInfoToOutAmt(OutAmtVo outAmtVo);
 
 		int UpdateOutAmt(OutAmtVo outAmtVo);
+		int UpdateOutAmtNew(OutAmtVo outAmtVo);
+		
 		int DeleteOutAmt(OutAmtVo outAmtVo);
 		int MergeOutAmt(OutAmtVo outAmtVo);
 }

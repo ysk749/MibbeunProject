@@ -11,5 +11,6 @@ public class AtchFileSVo {
 	String msgName;
 	String errormsgid;
 	String errormsg;
+	String insertCode;
 	List<AtchFileVo> atchFileListVo;
 }

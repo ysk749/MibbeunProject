@@ -185,8 +185,8 @@
 		, 건축헌금  = #{envelCode3} 
 		, 구제헌금  = #{envelCode4} 
 		, 주일헌금  = #{envelCode0}
-	where 대표번호	 = #{topNo}
-	  and 개인번호	 = #{nmNo}	-- 개인번호
+		, 대표번호	 = #{topNo}
+	where  개인번호	 = #{nmNo}	-- 개인번호
 </update>
   <update id="DeleteFamily" parameterType="com.mibbeun.fml.Vo.FamilyVo">
 	delete from 가족구성원 

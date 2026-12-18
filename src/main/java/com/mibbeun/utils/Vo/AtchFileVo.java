@@ -6,6 +6,8 @@ import lombok.Setter;
 @Setter
 
 public class AtchFileVo {  
+	String insertCode;
+	
 	String atchFileId;
 	int atchFileSno;
 	String atchFilePath;

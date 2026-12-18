@@ -32,6 +32,11 @@ public class OutAmtService {
 		return outAmtMap.InsertOutAmt(outAmtVo);
 	}
 	
+	// insert
+	public int insertOutAmtNew(OutAmtVo outAmtVo ) { 
+		return outAmtMap.InsertOutAmtNew(outAmtVo);
+	}
+	
 	public int groupItemToInsertOutAmtJson(String jsonData ) { 
 		return  outAmtMap.GroupItemToInsertOutAmtJson(jsonData);
 
@@ -46,6 +51,11 @@ public class OutAmtService {
 	public int updateOutAmt(OutAmtVo outAmtVo ) { 
 		return outAmtMap.UpdateOutAmt(outAmtVo);
 	}
+	
+	// update
+	public int updateOutAmtNew(OutAmtVo outAmtVo ) { 
+		return outAmtMap.UpdateOutAmtNew(outAmtVo);
+	}	
 
 	// delete
 	public int deleteOutAmt(OutAmtVo outAmtVo ) { 

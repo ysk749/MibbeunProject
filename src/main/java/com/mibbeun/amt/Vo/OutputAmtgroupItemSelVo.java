@@ -11,7 +11,7 @@ public class OutputAmtgroupItemSelVo {
 	int seqno;
 	String codeGb;
 	String date;
-	String amt;
+	double amt;
 	String cnte;
 	String year;
 	String inputDate;

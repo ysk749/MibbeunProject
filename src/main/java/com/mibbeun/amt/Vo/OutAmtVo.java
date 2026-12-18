@@ -16,6 +16,7 @@ public class OutAmtVo {
 	int code3;
 	String year;
 	String inputDate;
+	String updateDate;
 	String patNo;
 	String patName;
 	int tmepCode;

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "../../../mybatis-3-mapper.dtd">
+<mapper namespace="com.mibbeun.amt.Map.GroupFileMap">
+
+  <select id="SelectGroupFile" parameterType="com.mibbeun.utils.Vo.AtchFileVo" resultType="com.mibbeun.utils.Vo.AtchFileVo">
+	Select 
+	     AA.그룹코드 ::text as insertCode	 -- 그룹코드
+		,AA.atch_file_id as atchFileId	 -- 파일ID
+		,AA.atch_file_sno as atchFileSno	 -- 번호
+		,BB.atch_file_path as atchFilePath	 -- 서버저장Path
+		,BB.atch_file_ogcp_nm as atchFileOgcpNm	 -- 화면이름
+		,BB.atch_file_sav_nm as atchFileSavNm	 -- 서버파일이름
+		,BB.atch_file_extsn_nm as atchFileExtsnNm	 -- 확장자
+		,BB.atch_file_size_nval as atchFileSizeNval	 -- 사이즈
+		,to_char(BB.frst_rgst_dt, 'YYYY-MM-DD HH24:MI:SS') as frstRgstDt	 -- 저장일자
+        ,to_char(BB.last_updt_dt, 'YYYY-MM-DD HH24:MI:SS') as lastUpdtDt				
+	From 지출_group_file AA 
+	     left outer join atch_file_info BB
+	     on AA.atch_file_id = BB.atch_file_id
+	     and AA.atch_file_sno = BB.atch_file_sno
+	where AA.그룹코드	=	 #{insertCode}::int 
+	  and AA.atch_file_id	=	#{atchFileId}
+	  and AA.atch_file_sno	=	#{atchFileSno} 
+</select>
+  <select id="SelectGroupFileList" parameterType="com.mibbeun.utils.Vo.AtchFileVo" resultType="com.mibbeun.utils.Vo.AtchFileVo">
+	Select 
+	     AA.그룹코드 as insertCode	 -- 그룹코드
+		,AA.atch_file_id as atchFileId	 -- 파일ID
+		,AA.atch_file_sno as atchFileSno	 -- 번호
+		,BB.atch_file_path as atchFilePath	 -- 서버저장Path
+		,BB.atch_file_ogcp_nm as atchFileOgcpNm	 -- 화면이름
+		,BB.atch_file_sav_nm as atchFileSavNm	 -- 서버파일이름
+		,BB.atch_file_extsn_nm as atchFileExtsnNm	 -- 확장자
+		,BB.atch_file_size_nval as atchFileSizeNval	 -- 사이즈
+		,to_char(BB.frst_rgst_dt, 'YYYY-MM-DD HH24:MI:SS') as frstRgstDt	 -- 저장일자
+        ,to_char(BB.last_updt_dt, 'YYYY-MM-DD HH24:MI:SS') as lastUpdtDt				
+	From 지출_group_file AA 
+	     left outer join atch_file_info BB
+	     on AA.atch_file_id = BB.atch_file_id
+	     and AA.atch_file_sno = BB.atch_file_sno
+	where AA.그룹코드	=	#{insertCode}::int
+	order by AA.그룹코드,AA.atch_file_id,AA.atch_file_sno
+</select>
+  <insert id="InsertGroupFile" parameterType="com.mibbeun.utils.Vo.AtchFileVo">
+	insert into 지출_group_file( 
+		 그룹코드	 -- 그룹코드
+		,atch_file_id	-- 첨파일ID
+		,atch_file_sno	-- 첨파일번호
+		,입력일자	-- 입력일자
+		,수정일자	-- 수정일자
+	) Values ( 
+		 #{insertCode}::int	 -- 그룹코드
+		,#{atchFileId}	 -- 첨파일ID
+		,#{atchFileSno}	 -- 첨파일번호
+		,now()	 -- 입력일자
+		,now()	 -- 수정일자
+)
+</insert>
+
+  <update id="UpdateGroupFile" parameterType="com.mibbeun.utils.Vo.AtchFileVo">
+	update 지출_group_file 
+	Set 
+		  그룹코드	 = #{insertCode}::int	-- 그룹코드
+		, atch_file_id	 = #{atchFileId}	-- 첨파일ID
+		, atch_file_sno	 = #{atchFileSno}	-- 첨파일번호
+		, 수정일자	 = now()	-- 수정일자
+	where 그룹코드	 = #{insertCode}::int
+	  and atchFileId = #{atchFileId}	 
+	  and atchFileSno = #{atchFileSno}	 
+  
+</update>
+  <update id="DeleteGroupFile" parameterType="com.mibbeun.utils.Vo.AtchFileVo">
+	delete from 지출_group_file 
+	where 그룹코드 = #{insertCode}::int
+	  and atchFileId = #{atchFileId}	 
+	  and atchFileSno = #{atchFileSno}	 
+</update>
+
+  <update id="DeleteGroupFileAll" parameterType="com.mibbeun.utils.Vo.AtchFileVo">
+	delete from 지출_group_file 
+	where 그룹코드 = #{insertCode}::int
+</update>
+
+  <update id="MergeGroupFile" parameterType="com.mibbeun.utils.Vo.AtchFileVo">
+    INSERT INTO 지출_group_file (
+         그룹코드        -- 그룹코드
+        ,atch_file_id    -- 첨파일ID
+        ,atch_file_sno   -- 첨파일번호
+        ,입력일자        -- 입력일자
+        ,수정일자        -- 수정일자
+    ) VALUES (
+         #{insertCode}::int
+        ,#{atchFileId}
+        ,#{atchFileSno}::int
+       ,now()
+        ,now()
+    )
+    ON CONFLICT (그룹코드, atch_file_id, atch_file_sno)
+    DO UPDATE SET
+        수정일자 = now()
+</update>
+</mapper>

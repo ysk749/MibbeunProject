@@ -34,15 +34,18 @@ import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import com.mibbeun.utils.Controller.VersionUtils;
-
-
+// 파일 위치 지정
+import org.springframework.beans.factory.annotation.Value;
 
 
 @RestController
 @RequestMapping("/")
 public class FileUtilsUpDownController {
 	//@PostMapping("/fileUpload")
-	String fileDir = "D:\\Temp\\";
+	@Value("${file.upload-dir:D:/Temp/}")	
+	private String fileDir;
+	
+	//String fileDir = "D:\\Temp\\";
 	private VersionUtils versionUtils = new VersionUtils();
 	
 	@Autowired
@@ -65,9 +68,71 @@ public class FileUtilsUpDownController {
 	    
 	}   
 	
-
+	public static String GetFileName(String ExeFileName, int seq){
+	    Date now = new Date();
+	    SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss");
+	    String ext = GetExet(ExeFileName);
+	    return "File_" + sdf.format(now) + "_" + seq + "." + ext;
+	}
+	
 	@RequestMapping(value="/common/fileUpload.do",method= {RequestMethod.POST})
-    public AtchFileSVo uploadMultipleFiles(MultipartHttpServletRequest request) {
+	public AtchFileSVo uploadMultipleFiles(MultipartHttpServletRequest request) {
+
+	    // 파일을 저장할 디렉토리 경로
+	    String uploadDirectory = fileDir;
+	    File dir = new File(uploadDirectory);
+	    if (!dir.exists()) {
+	        dir.mkdirs(); // 디렉토리가 없으면 생성
+	    }
+
+	    AtchFileSVo fieldSaveSVo = new AtchFileSVo();
+	    List<AtchFileVo> fieldSaveList = new ArrayList<AtchFileVo>();
+	    fieldSaveSVo.setAtchFileListVo(fieldSaveList);
+
+	    // Iterator를 사용하여 모든 파일 이름(폼 필드 이름)을 순회
+	    Iterator<String> fileNames = request.getFileNames();
+	    int ii=0;
+	    String groupUUID = GetUUID();
+	    while (fileNames.hasNext()) {
+	        String fileName = fileNames.next();
+	        List<MultipartFile> fileList = request.getFiles(fileName);        // ★ 같은 필드명의 파일 전부
+
+	        for (MultipartFile file : fileList) {                             // ★ 파일마다 반복
+	            if (file != null && !file.isEmpty()) {
+	                AtchFileVo fieldSaveItem = new AtchFileVo();              // ★ 파일마다 새 VO
+	                ii = ii + 1;                                              // ★ 파일마다 순번 증가
+	                // vo 입력
+	                String originalFilename = file.getOriginalFilename();
+	                fieldSaveItem.setAtchFileId(groupUUID);
+	                String ServerName = GetFileName(originalFilename, ii);   // ★ 순번 포함 파일명
+	                fieldSaveItem.setAtchFileOgcpNm(originalFilename);
+	                fieldSaveItem.setAtchFileSno(ii);
+	                fieldSaveItem.setAtchFileSavNm(ServerName);
+	                fieldSaveItem.setAtchFilePath(uploadDirectory);
+	                fieldSaveItem.setAtchFileExtsnNm(GetExet(originalFilename));
+	                fieldSaveItem.setAtchFileSizeNval(file.getSize());
+	                //--------------------------
+	                File destFile = new File(uploadDirectory + ServerName);
+
+	                try {
+	                    // 파일을 지정된 경로에 저장
+	                    file.transferTo(destFile);
+	                    atchFileService.insertAtchFile(fieldSaveItem);        // ★ 저장 성공 시에만 DB 등록
+	                    fieldSaveList.add(fieldSaveItem);                     // ★
+	                    System.out.println("파일 '" + originalFilename + "' 저장 완료.");
+	                } catch (IOException e) {
+	                    e.printStackTrace();
+	                    fieldSaveSVo.setErrormsgid("5678");
+	                    fieldSaveSVo.setErrormsg(originalFilename + " 저장 실패!");
+	                }
+	            }
+	        }                                                                 // ★ for 끝
+	    }
+	    return fieldSaveSVo;
+	}	
+		
+	@RequestMapping(value="/common/old_fileUpload.do",method= {RequestMethod.POST})
+    public AtchFileSVo old_uploadMultipleFiles(MultipartHttpServletRequest request) {
         
         // 파일을 저장할 디렉토리 경로
         String uploadDirectory = fileDir;
